@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celebrity Meet and Greet Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f9fb;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 10px;
+      padding: 40px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+    .row > div {
+      flex: 1;
+    }
+    button {
+      background-color: #22c55e;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #16a34a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Celebrity Meet and Greet Form</h1>
+    <p>Please fill out this form to register for a celebrity meet and greet event.</p>
+
+    <form id="meetForm">
+      <div class="row">
+        <div>
+          <label>First Name</label>
+          <input type="text" name="firstName" required />
+        </div>
+        <div>
+          <label>Last Name</label>
+          <input type="text" name="lastName" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+        <div>
+          <label>Phone Number</label>
+          <input type="tel" name="phone" pattern="[0-9+ -]+" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Preferred Celebrity</label>
+          <select name="celebrity" required>
+            <option value="">Please Select</option>
+            <option value="Celebrity A">null</option>
+            <option value="Celebrity B">null</option>
+            <option value="Celebrity C">Ben Affleck</option>
+          </select>
+        </div>
+        <div>
+          <label>Event Date and Time</label>
+          <input type="date" name="eventDate" required />
+        </div>
+      </div>
+
+      <label>Street Address</label>
+      <input type="text" name="street1" required />
+      <label>Street Address Line 2</label>
+      <input type="text" name="street2" />
+
+      <div class="row">
+        <div>
+          <label>City</label>
+          <input type="text" name="city" required />
+        </div>
+        <div>
+          <label>State / Province</label>
+          <input type="text" name="state" required />
+        </div>
+      </div>
+
+      <label>Postal / Zip Code</label>
+      <input type="text" name="zip" required />
+
+      <label>Number of Attendees</label>
+      <input type="number" name="attendees" required />
+
+      <label>Additional Requests</label>
+      <textarea name="requests" rows="4"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('meetForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      alert('Form submitted successfully!');
+      window.open('https://example.com', '_blank'); // Change URL to your preferred link
+    });
+  </script>
+</body>
+</html>
